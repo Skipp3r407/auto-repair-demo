@@ -6,7 +6,7 @@ export { chatbotFaqItems };
 export const faqCategories: ChatbotCategory[] = [
   { id: "general", label: "General" },
   { id: "services", label: "Services" },
-  { id: "diagnostics", label: "Diagnostics" },
+  { id: "diagnostics", label: "Engine diagnostics" },
   { id: "oil", label: "Oil changes" },
   { id: "brakes", label: "Brakes" },
   { id: "batteries", label: "Batteries" },

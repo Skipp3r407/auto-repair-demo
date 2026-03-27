@@ -20,8 +20,8 @@ export function ServicesPreview() {
           </h2>
           <div className="mt-4 h-px w-16 bg-gradient-to-r from-accent to-accent-blue" />
           <p className="mt-4 max-w-2xl text-zinc-400">
-            All makes and models—honest recommendations for Orlando and surrounding areas. Foreign,
-            domestic, daily driver, or specialty build.
+            Tap any service for a full breakdown—what is included, why it matters, warning signs, and
+            how to book. Serving Orlando, Conway, and nearby with honest recommendations.
           </p>
         </ScrollReveal>
 

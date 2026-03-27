@@ -12,11 +12,11 @@ export function FAQPreview() {
         <ScrollReveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
-              Common questions
+              Auto repair FAQs
             </h2>
             <p className="mt-3 max-w-xl text-zinc-400">
-              Straight answers about estimates, diagnostics, and how we handle surprises under the
-              hood.
+              Real answers on brakes, oil changes, diagnostics, A/C, and electrical—before you book
+              service in Orlando or Conway.
             </p>
           </div>
           <Link

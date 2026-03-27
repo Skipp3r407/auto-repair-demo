@@ -6,9 +6,9 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "Auto Repair Services Orlando",
+  title: "Auto Repair Services Orlando FL | Oil, Brakes, A/C & More",
   description:
-    "Full-service auto repair in Orlando, FL: engine repair, diagnostics, oil changes, brakes, A/C, batteries, electrical, and suspension & steering. Vocks Auto Repair.",
+    "Oil changes, brake repair, engine diagnostics, A/C, battery, electrical, and suspension service in Orlando & Conway. Clear estimates. Call Vocks Auto Repair at (407) 283-4273.",
 };
 
 export default function ServicesPage() {
@@ -16,8 +16,8 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Maintenance and repair—under one roof"
-        description="From routine maintenance to complex diagnostics, we focus on safety, longevity, and budget-conscious options."
+        title="Auto repair services in Orlando & Conway"
+        description="Every service below includes a clear explanation of what we do, why it matters, and what to watch for—so you can book with confidence. Call when you are ready."
       />
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

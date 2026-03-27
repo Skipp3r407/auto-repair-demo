@@ -358,8 +358,7 @@ export function Header() {
                   </Link>
                 ))}
               </div>
-              <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.3em] text-accent-blue">Services</p>
-              <div className="mt-2 flex max-h-48 flex-col gap-0.5 overflow-y-auto">
+              <div className="mt-4 flex max-h-48 flex-col gap-0.5 overflow-y-auto">
                 {services.map((s) => (
                   <Link
                     key={s.slug}

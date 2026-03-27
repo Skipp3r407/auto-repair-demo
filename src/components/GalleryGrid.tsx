@@ -1,95 +1,83 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import type { GalleryImage } from "@/lib/gallery";
+import { useEffect, useMemo, useState } from "react";
+import type { GalleryFilterId, GalleryItem } from "@/lib/gallery";
+import { galleryFilterTabs } from "@/lib/gallery";
+import { GalleryCard } from "@/components/GalleryCard";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
 
 export function GalleryGrid({
-  images,
-  columns = 3,
+  items,
+  showFilters = true,
 }: {
-  images: GalleryImage[];
-  columns?: 2 | 3 | 4;
+  items: GalleryItem[];
+  showFilters?: boolean;
 }) {
-  const [active, setActive] = useState<GalleryImage | null>(null);
+  const [filter, setFilter] = useState<GalleryFilterId>("all");
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const colClass =
-    columns === 4
-      ? "sm:grid-cols-2 lg:grid-cols-4"
-      : columns === 2
-        ? "sm:grid-cols-2"
-        : "sm:grid-cols-2 lg:grid-cols-3";
+  const filtered = useMemo(() => {
+    if (filter === "all") return items;
+    return items.filter((i) => i.category === filter);
+  }, [items, filter]);
+
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [filter]);
 
   return (
     <>
-      <div className={`grid gap-4 ${colClass}`}>
-        {images.map((img) => (
-          <button
-            key={img.id}
-            type="button"
-            className="focus-ring group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/[0.07] bg-zinc-900 text-left"
-            onClick={() => setActive(img)}
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              fill
-              className="object-cover transition duration-500 group-hover:scale-[1.03]"
-              sizes="(max-width:768px) 100vw, 33vw"
-            />
-            <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 transition group-hover:opacity-100" />
-            <span className="absolute bottom-3 left-3 right-3 text-xs font-medium text-white/90 sm:text-sm">
-              {img.alt}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {active ? (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Gallery image"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-          >
-            <motion.figure
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c0f] shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
+      {showFilters ? (
+        <div
+          className="mb-8 flex flex-wrap gap-2 sm:mb-10"
+          role="tablist"
+          aria-label="Filter gallery by category"
+        >
+          {galleryFilterTabs.map((tab) => {
+            const active = filter === tab.id;
+            return (
               <button
+                key={tab.id}
                 type="button"
-                className="focus-ring absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white"
-                onClick={() => setActive(null)}
-                aria-label="Close"
+                role="tab"
+                aria-selected={active}
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition sm:px-3.5 sm:text-[13px] ${
+                  active
+                    ? "border-accent-blue/60 bg-accent-blue/15 text-accent-blue"
+                    : "border-white/12 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-zinc-200"
+                } `}
+                onClick={() => setFilter(tab.id)}
               >
-                ×
+                {tab.label}
               </button>
-              <div className="relative aspect-video w-full">
-                <Image
-                  src={active.src}
-                  alt={active.alt}
-                  fill
-                  className="object-contain bg-black"
-                  sizes="100vw"
-                />
-              </div>
-              <figcaption className="border-t border-white/10 px-4 py-3 text-sm text-zinc-300">
-                {active.alt}
-              </figcaption>
-            </motion.figure>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {filtered.length === 0 ? (
+        <p className="rounded-2xl border border-white/[0.06] bg-white/[0.02] py-14 text-center text-sm text-zinc-500">
+          No photos in this category yet. Try another filter or view all.
+        </p>
+      ) : (
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 xl:grid-cols-4 xl:gap-6">
+          {filtered.map((item, index) => (
+            <GalleryCard
+              key={item.id}
+              item={item}
+              priority={index < 4}
+              onOpen={() => setLightboxIndex(index)}
+            />
+          ))}
+        </div>
+      )}
+
+      <GalleryLightbox
+        items={filtered}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onGoTo={setLightboxIndex}
+      />
     </>
   );
 }

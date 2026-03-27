@@ -6,8 +6,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { CTASection } from "@/components/CTASection";
 import { cities } from "@/lib/cities";
-import { ServiceIcon } from "@/components/ServiceIcon";
 import { site } from "@/lib/site";
+import { ServiceDetailContent } from "@/components/ServiceDetailContent";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,36 +32,20 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Service"
-        title={s.title}
-        description={s.short}
-      />
+      <PageHeader eyebrow="Service" title={s.title} description={s.intro} />
       <article className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <ScrollReveal>
-            <div className="inline-flex rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-              <ServiceIcon icon={s.icon} className="h-10 w-10 text-accent-blue" />
-            </div>
-            <h2 className="font-display mt-6 text-2xl font-semibold text-white">How we help</h2>
-            <p className="mt-4 text-lg leading-relaxed text-zinc-300">{s.description}</p>
-            <h3 className="font-display mt-10 text-xl font-semibold text-white">What we focus on</h3>
-            <ul className="mt-4 space-y-3 text-zinc-400">
-              {s.highlights.map((h) => (
-                <li key={h} className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-5 shrink-0 rounded-full bg-accent" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </ScrollReveal>
+          <ServiceDetailContent service={s} />
           <ScrollReveal direction="right" className="glass-panel rounded-3xl p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-zinc-500">
               Schedule this service
             </p>
             <p className="mt-3 text-sm text-zinc-400">
-              Call <a className="font-semibold text-white hover:text-accent-blue" href={`tel:${site.phoneTel}`}>{site.phone}</a>{" "}
-              or request an appointment online.
+              Call{" "}
+              <a className="font-semibold text-white hover:text-accent-blue" href={`tel:${site.phoneTel}`}>
+                {site.phone}
+              </a>{" "}
+              or request an appointment online. Mention {s.title.toLowerCase()} when you reach us.
             </p>
             <Link
               href="/contact#schedule"
@@ -85,7 +69,10 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              <Link href="/services" className="focus-ring mt-4 inline-block text-sm font-semibold text-accent-blue">
+              <Link
+                href="/services"
+                className="focus-ring mt-4 inline-block text-sm font-semibold text-accent-blue"
+              >
                 ← All services
               </Link>
             </div>
@@ -93,7 +80,10 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </article>
       <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-        <CTASection title={`Questions about ${s.title.toLowerCase()}?`} />
+        <CTASection
+          title={`Questions about ${s.title.toLowerCase()}?`}
+          subtitle={`Call ${site.phone} or send a message—we will tell you what to do next.`}
+        />
       </div>
     </>
   );

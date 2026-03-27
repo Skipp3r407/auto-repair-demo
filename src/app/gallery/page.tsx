@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { galleryImages } from "@/lib/gallery";
+import { galleryItems } from "@/lib/gallery";
 import { GalleryGrid } from "@/components/GalleryGrid";
 
 export const metadata: Metadata = {
-  title: "Shop Gallery",
+  title: "Our Work | Shop Gallery",
   description:
-    "Photos of shop work and facility—Vocks Auto Repair, Orlando. Placeholder images until your real project photos are added.",
+    "See engine diagnostics, brake service, A/C repair, and more at Vocks Auto Repair in Orlando, FL. Real shop quality—photos showcase the care we bring to every vehicle.",
+  openGraph: {
+    title: "Our Work | Vocks Auto Repair Gallery",
+    description:
+      "Browse our auto repair gallery: diagnostics, brakes, engine work, and shop photos from Vocks Auto Repair serving Orlando and Conway.",
+  },
 };
 
 export default function GalleryPage() {
@@ -14,11 +19,11 @@ export default function GalleryPage() {
     <>
       <PageHeader
         eyebrow="Gallery"
-        title="Care shows in the details"
-        description="Placeholder photography for engine work, shop interior, and repairs—swap in real photos of Vocks Auto Repair when available."
+        title="Our work"
+        description="Take a look at the quality, care, and attention that goes into every repair at Vocks Auto Repair. From diagnostics and brake service to engine work and routine maintenance, we take pride in delivering dependable automotive service for drivers in Orlando and Conway."
       />
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <GalleryGrid images={galleryImages} columns={3} />
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <GalleryGrid items={galleryItems} showFilters />
       </div>
     </>
   );
