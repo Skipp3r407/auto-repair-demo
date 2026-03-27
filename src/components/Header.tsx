@@ -325,7 +325,7 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-black/65 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[80] bg-black/65 backdrop-blur-sm lg:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <motion.aside
@@ -341,6 +341,8 @@ export function Header() {
                 {[
                   { href: "/", label: "Home" },
                   { href: "/about", label: "About" },
+                  { href: "/services", label: "Services" },
+                  { href: "/service-areas", label: "Service Areas" },
                   { href: "/reviews", label: "Reviews" },
                   { href: "/faq", label: "FAQ" },
                   { href: "/gallery", label: "Gallery" },
