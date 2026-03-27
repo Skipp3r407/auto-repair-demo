@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -76,20 +77,33 @@ export function Header() {
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="focus-ring group flex shrink-0 flex-col leading-tight"
+            className="focus-ring group flex shrink-0 items-center gap-3 leading-tight"
             onClick={() => {
               setMega(null);
               setMobileOpen(false);
             }}
           >
-            <span className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
-              VOCKS{" "}
-              <span className="bg-gradient-to-r from-accent to-rose-400 bg-clip-text text-transparent">
-                AUTO REPAIR
-              </span>
+            <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/15 bg-zinc-900 shadow-[0_4px_20px_rgba(0,0,0,0.45)] ring-1 ring-white/5">
+              <Image
+                src="/car-hood-open.jpg"
+                alt="Car engine with hood open"
+                width={88}
+                height={88}
+                className="h-full w-full object-cover"
+                sizes="44px"
+                priority
+              />
             </span>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-accent-blue sm:text-[10px]">
-              Orlando, FL — Conway
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                VOCKS{" "}
+                <span className="bg-gradient-to-r from-accent to-rose-400 bg-clip-text text-transparent">
+                  AUTO REPAIR
+                </span>
+              </span>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.35em] text-accent-blue sm:text-[10px]">
+                Orlando, FL — Conway
+              </span>
             </span>
           </Link>
 
